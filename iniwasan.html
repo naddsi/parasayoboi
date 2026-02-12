@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Flower</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+}
+
+.container {
+    text-align: center;
+    position: relative;
+    width: 100%; /* Full width to fit more flowers */
+    max-width: 1200px;
+}
+
+.flower {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: auto;
+}
+
+.side-flower {
+    position: absolute;
+    top: 0;
+    width: 100px;
+    height: 100px;
+}
+
+.side-flower-left {
+    left: 50px;
+}
+
+.side-flower-right {
+    right: 50px;
+}
+
+.side-petal {
+    position: absolute;
+    width: 50px;
+    height: 75px;
+    background: radial-gradient(circle, #ffb3ba, #ff6b9d);
+    border-radius: 50% 50% 0 0;
+    transform-origin: bottom center;
+    opacity: 0;
+    animation: bloom 2s forwards;
+}
+
+.side-petal:nth-child(1) { transform: rotate(0deg); animation-delay: 0.2s; }
+.side-petal:nth-child(2) { transform: rotate(45deg); animation-delay: 0.4s; }
+.side-petal:nth-child(3) { transform: rotate(90deg); animation-delay: 0.6s; }
+.side-petal:nth-child(4) { transform: rotate(135deg); animation-delay: 0.8s; }
+.side-petal:nth-child(5) { transform: rotate(180deg); animation-delay: 1s; }
+.side-petal:nth-child(6) { transform: rotate(225deg); animation-delay: 1.2s; }
+.side-petal:nth-child(7) { transform: rotate(270deg); animation-delay: 1.4s; }
+.side-petal:nth-child(8) { transform: rotate(315deg); animation-delay: 1.6s; }
+
+.side-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    background: gold;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+.tulip {
+    position: absolute;
+    top: 0;
+    width: 80px;
+    height: 120px;
+}
+
+.tulip-left-2 {
+    left: 10px;
+}
+
+.tulip-left-1 {
+    left: 100px;
+}
+
+.tulip-right-1 {
+    right: 100px;
+}
+
+.tulip-right-2 {
+    right: 10px;
+}
+
+.tulip-petal {
+    position: absolute;
+    width: 40px;
+    height: 60px;
+    background: linear-gradient(to bottom, #ff69b4, #ff1493);
+    border-radius: 50% 50% 50% 50%;
+    transform-origin: bottom center;
+    opacity: 0;
+    animation: bloom 2s forwards;
+}
+
+.tulip-petal:nth-child(1) { transform: rotate(0deg); animation-delay: 0.2s; }
+.tulip-petal:nth-child(2) { transform: rotate(45deg); animation-delay: 0.4s; }
+.tulip-petal:nth-child(3) { transform: rotate(90deg); animation-delay: 0.6s; }
+.tulip-petal:nth-child(4) { transform: rotate(135deg); animation-delay: 0.8s; }
+.tulip-petal:nth-child(5) { transform: rotate(180deg); animation-delay: 1s; }
+.tulip-petal:nth-child(6) { transform: rotate(225deg); animation-delay: 1.2s; }
+.tulip-petal:nth-child(7) { transform: rotate(270deg); animation-delay: 1.4s; }
+.tulip-petal:nth-child(8) { transform: rotate(315deg); animation-delay: 1.6s; }
+
+.tulip-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 40px;
+    background: linear-gradient(to bottom, #ffff00, #ffd700);
+    border-radius: 50% 50% 50% 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+.petal {
+    position: absolute;
+    width: 100px;
+    height: 150px;
+    background: white;
+    border-radius: 50% 50% 0 0;
+    transform-origin: bottom center;
+    opacity: 0;
+    animation: bloom 2s forwards;
+}
+
+.petal:nth-child(1) { transform: rotate(0deg); animation-delay: 0.2s; }
+.petal:nth-child(2) { transform: rotate(45deg); animation-delay: 0.4s; }
+.petal:nth-child(3) { transform: rotate(90deg); animation-delay: 0.6s; }
+.petal:nth-child(4) { transform: rotate(135deg); animation-delay: 0.8s; }
+.petal:nth-child(5) { transform: rotate(180deg); animation-delay: 1s; }
+.petal:nth-child(6) { transform: rotate(225deg); animation-delay: 1.2s; }
+.petal:nth-child(7) { transform: rotate(270deg); animation-delay: 1.4s; }
+.petal:nth-child(8) { transform: rotate(315deg); animation-delay: 1.6s; }
+
+.center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 60px;
+    height: 60px;
+    background: white;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    animation: spin 5s linear infinite;
+}
+
+.stem {
+    width: 10px;
+    height: 200px;
+    background: green;
+    margin: auto;
+    margin-top: -20px;
+}
+
+.message {
+    margin-top: 20px;
+    font-size: 24px;
+    color: #fff;
+    font-weight: bold;
+    opacity: 0;
+    animation: fadeIn 3s forwards 2s;
+}
+
+@keyframes bloom {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(var(--rotate));
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(var(--rotate));
+    }
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+@keyframes spin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    color: #ff004c;
+    font-size: 20px;
+    animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-300px);
+        opacity: 0;
+    }
+}
+/* NEW OUTER FLOWERS POSITION */
+.tulip-left-3 { left: -60px; top: 80px; transform: scale(0.9); }
+.tulip-left-4 { left: -140px; top: 120px; transform: scale(0.8); }
+
+.tulip-right-3 { right: -60px; top: 80px; transform: scale(0.9); }
+.tulip-right-4 { right: -140px; top: 120px; transform: scale(0.8); }
+
+/* Add stems to ALL tulips */
+.tulip::after {
+    content: "";
+    position: absolute;
+    bottom: -120px;
+    left: 50%;
+    width: 6px;
+    height: 120px;
+    background: linear-gradient(to bottom, #228B22, #006400);
+    transform: translateX(-50%);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="tulip tulip-right-4">
+        <div class="tulip-petal" style="--rotate:0deg"></div>
+        <div class="tulip-petal" style="--rotate:45deg"></div>
+        <div class="tulip-petal" style="--rotate:90deg"></div>
+        <div class="tulip-petal" style="--rotate:135deg"></div>
+        <div class="tulip-petal" style="--rotate:180deg"></div>
+        <div class="tulip-petal" style="--rotate:225deg"></div>
+        <div class="tulip-petal" style="--rotate:270deg"></div>
+        <div class="tulip-petal" style="--rotate:315deg"></div>
+        <div class="tulip-center"></div>
+    </div>
+    
+
+    <div class="tulip tulip-left-4">
+        <div class="tulip-petal" style="--rotate:0deg"></div>
+        <div class="tulip-petal" style="--rotate:45deg"></div>
+        <div class="tulip-petal" style="--rotate:90deg"></div>
+        <div class="tulip-petal" style="--rotate:135deg"></div>
+        <div class="tulip-petal" style="--rotate:180deg"></div>
+        <div class="tulip-petal" style="--rotate:225deg"></div>
+        <div class="tulip-petal" style="--rotate:270deg"></div>
+        <div class="tulip-petal" style="--rotate:315deg"></div>
+        <div class="tulip-center"></div>
+    </div>
+    
+    <div class="tulip tulip-left-3">
+        <div class="tulip-petal" style="--rotate:0deg"></div>
+        <div class="tulip-petal" style="--rotate:45deg"></div>
+        <div class="tulip-petal" style="--rotate:90deg"></div>
+        <div class="tulip-petal" style="--rotate:135deg"></div>
+        <div class="tulip-petal" style="--rotate:180deg"></div>
+        <div class="tulip-petal" style="--rotate:225deg"></div>
+        <div class="tulip-petal" style="--rotate:270deg"></div>
+        <div class="tulip-petal" style="--rotate:315deg"></div>
+        <div class="tulip-center"></div>
+    </div>
+    <div class="tulip tulip-left-2">
+        <div class="tulip-petal" style="--rotate:0deg"></div>
+        <div class="tulip-petal" style="--rotate:45deg"></div>
+        <div class="tulip-petal" style="--rotate:90deg"></div>
+        <div class="tulip-petal" style="--rotate:135deg"></div>
+        <div class="tulip-petal" style="--rotate:180deg"></div>
+        <div class="tulip-petal" style="--rotate:225deg"></div>
+        <div class="tulip-petal" style="--rotate:270deg"></div>
+        <div class="tulip-petal" style="--rotate:315deg"></div>
+        <div class="tulip-center"></div>
+    </div>
+    <div class="tulip tulip-left-1">
+        <div class="tulip-petal" style="--rotate:0deg"></div>
+        <div class="tulip-petal" style="--rotate:45deg"></div>
+        <div class="tulip-petal" style="--rotate:90deg"></div>
+        <div class="tulip-petal" style="--rotate:135deg"></div>
+        <div class="tulip-petal" style="--rotate:180deg"></div>
+        <div class="tulip-petal" style="--rotate:225deg"></div>
+        <div class="tulip-petal" style="--rotate:270deg"></div>
+        <div class="tulip-petal" style="--rotate:315deg"></div>
+        <div class="tulip-center"></div>
+    </div>
+    <div class="flower" onclick="createHearts()">
+        <div class="petal" style="--rotate:0deg"></div>
+        <div class="petal" style="--rotate:45deg"></div>
+        <div class="petal" style="--rotate:90deg"></div>
+        <div class="petal" style="--rotate:135deg"></div>
+        <div class="petal" style="--rotate:180deg"></div>
+        <div class="petal" style="--rotate:225deg"></div>
+        <div class="petal" style="--rotate:270deg"></div>
+        <div class="petal" style="--rotate:315deg"></div>
+        <div class="center"></div>
+    </div>
+    <div class="tulip tulip-right-1">
+        <div class="tulip-petal" style="--rotate:0deg"></div>
+        <div class="tulip-petal" style="--rotate:45deg"></div>
+        <div class="tulip-petal" style="--rotate:90deg"></div>
+        <div class="tulip-petal" style="--rotate:135deg"></div>
+        <div class="tulip-petal" style="--rotate:180deg"></div>
+        <div class="tulip-petal" style="--rotate:225deg"></div>
+        <div class="tulip-petal" style="--rotate:270deg"></div>
+        <div class="tulip-petal" style="--rotate:315deg"></div>
+        <div class="tulip-center"></div>
+    </div>
+    <div class="tulip tulip-right-2">
+        <div class="tulip-petal" style="--rotate:0deg"></div>
+        <div class="tulip-petal" style="--rotate:45deg"></div>
+        <div class="tulip-petal" style="--rotate:90deg"></div>
+        <div class="tulip-petal" style="--rotate:135deg"></div>
+        <div class="tulip-petal" style="--rotate:180deg"></div>
+        <div class="tulip-petal" style="--rotate:225deg"></div>
+        <div class="tulip-petal" style="--rotate:270deg"></div>
+        <div class="tulip-petal" style="--rotate:315deg"></div>
+        <div class="tulip-center"></div>
+    </div>
+    <div class="tulip tulip-right-3">
+        <div class="tulip-petal" style="--rotate:0deg"></div>
+        <div class="tulip-petal" style="--rotate:45deg"></div>
+        <div class="tulip-petal" style="--rotate:90deg"></div>
+        <div class="tulip-petal" style="--rotate:135deg"></div>
+        <div class="tulip-petal" style="--rotate:180deg"></div>
+        <div class="tulip-petal" style="--rotate:225deg"></div>
+        <div class="tulip-petal" style="--rotate:270deg"></div>
+        <div class="tulip-petal" style="--rotate:315deg"></div>
+        <div class="tulip-center"></div>
+    </div>
+    <div class="stem"></div>
+    <div class="message">TANGINGA MO BOY ❤️</div>
+</div>
+
+<script>
+function createHearts() {
+    for (let i = 0; i < 10; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = (window.innerHeight - 100) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 4000);
+    }
+}
+</script>
+
+</body>
+</html>
